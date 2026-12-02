@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2F4C47">
+    <title>VistaConsciente · Bitácora de Avances</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --fondo: #EAF4F0;
+            --superficie: #F5FDFB;
+            --superficie-verde: #DFEFEB;
+            --texto: #172321;
+            --verde: #80B3AA;
+            --verde-oscuro: #2F4C47;
+            --coral: #D7425B;
+            --gris: #5F7571;
+            --borde: #C5DDD4;
+            --titulos: "Quicksand", sans-serif;
+            --textos: "Nunito Sans", sans-serif;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; background: var(--fondo); color: var(--texto); font-family: var(--textos); }
+        a { color: inherit; }
+
+        .encabezado { background: var(--verde-oscuro); color: var(--superficie); padding: 48px 24px 56px; }
+        .encabezado-contenido { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+        .marca { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; border-radius: 99px; background: #ffffff1a; font-size: 13px; font-weight: 700; }
+        .marca-punto { width: 10px; height: 10px; border-radius: 50%; background: var(--verde); }
+        .encabezado h1 { margin: 20px 0 8px; font: 700 clamp(28px, 4vw, 40px)/1.15 var(--titulos); }
+        .encabezado p { margin: 0; color: #C9E0DA; font-size: 15px; }
+
+        main { max-width: 1080px; margin: -28px auto 0; padding: 0 24px 56px; }
+
+        .tarjeta { background: var(--superficie); border: 1px solid var(--borde); border-radius: 24px; padding: 26px; box-shadow: 0 2px 4px #294b4212; }
+        .etiqueta { display: inline-block; padding: 5px 11px; border-radius: 99px; font-size: 11px; font-weight: 700; letter-spacing: .4px; }
+        .etiqueta.actual { background: #FBE3E7; color: var(--coral); }
+        .etiqueta.normal { background: var(--superficie-verde); color: var(--verde-oscuro); }
+        .tarjeta h2 { margin: 14px 0 6px; font: 700 21px/1.3 var(--titulos); }
+        .resumen { margin: 0 0 14px; color: var(--gris); font-size: 14px; line-height: 1.55; }
+        ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.7; }
+
+        .destacada { display: grid; grid-template-columns: 1fr 240px; gap: 28px; align-items: center; }
+        .destacada-accion { padding: 24px; border-radius: 20px; background: var(--superficie-verde); text-align: center; }
+        .destacada-accion p { margin: 0 0 14px; color: var(--gris); font-size: 13px; }
+
+        .boton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 14px; font-size: 14px; font-weight: 700; text-decoration: none; }
+        .boton.principal { background: var(--verde-oscuro); color: var(--superficie); }
+        .boton.secundario { border: 1px solid var(--verde); color: var(--verde-oscuro); }
+        .boton:hover { filter: brightness(1.08); }
+        .boton:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; }
+
+        .titulo-grupo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 40px 0 16px; }
+        .titulo-grupo h3 { margin: 0; font: 700 19px var(--titulos); }
+        .titulo-grupo span { color: var(--gris); font-size: 13px; }
+
+        .rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+        .rejilla .tarjeta { display: flex; flex-direction: column; }
+        .rejilla .etiqueta { align-self: flex-start; }
+        .rejilla ul { flex: 1; }
+        .rejilla .boton { margin-top: 20px; align-self: flex-start; }
+
+        footer { margin-top: 40px; color: var(--gris); font-size: 12px; text-align: center; }
+
+        @media (max-width: 760px) {
+            .destacada, .rejilla { grid-template-columns: 1fr; }
+            .encabezado { padding: 36px 0 48px; }
+            .encabezado-contenido { padding: 0 16px; }
+            main { padding: 0 16px 40px; }
+            .tarjeta { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="encabezado">
+        <div class="encabezado-contenido">
+            <span class="marca"><span class="marca-punto"></span>VistaConsciente · Bienestar visual</span>
+            <h1>Bitácora de desarrollo y avances</h1>
+            <p>HCI for UX Design · UPC 2026</p>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Último avance -->
+        <article class="tarjeta destacada">
+            <div>
+                <span class="etiqueta actual">Semana 11 · Último avance</span>
+                <h2>Prototipo funcional con JavaScript</h2>
+                <p class="resumen">Sesiones, pausas, molestias e historial guardados en el navegador, más el nuevo modo nocturno.</p>
+                <ul>
+                    <li>Temporizador de sesión y pausas con guías de descanso para Estudio, Trabajo y Noche.</li>
+                    <li>Registro de molestias con intensidad, vinculado a la sesión activa.</li>
+                    <li>Luz cálida / filtro nocturno, hora de dormir y recomendación "Reduce la luz azul de noche".</li>
+                    <li>Historial con resumen diario y semanal, y perfil con preferencias editables.</li>
+                </ul>
+            </div>
+            <div class="destacada-accion">
+                <p>Versión más reciente</p>
+                <a class="boton principal" href="semana-11/index.html">Abrir Semana 11</a>
+            </div>
+        </article>
+
+        <div class="titulo-grupo">
+            <h3>Evolución del prototipo</h3>
+            <span>Semanas 9 y 10</span>
+        </div>
+
+        <section class="rejilla">
+            <article class="tarjeta">
+                <span class="etiqueta normal">Semana 9</span>
+                <h2>Maquetación HTML5</h2>
+                <p class="resumen">Estructura semántica inicial de las pantallas.</p>
+                <ul>
+                    <li>Bienvenida y configuración del perfil visual.</li>
+                    <li>Inicio, Historial, Molestias y Perfil.</li>
+                </ul>
+                <a class="boton secundario" href="semana-9/index.html">Ver Semana 9</a>
+            </article>
+
+            <article class="tarjeta">
+                <span class="etiqueta normal">Semana 10</span>
+                <h2>Estilos CSS3 y diseño responsivo</h2>
+                <p class="resumen">Identidad visual y adaptación a escritorio y móvil.</p>
+                <ul>
+                    <li>Paleta verde suave y tipografías Quicksand y Nunito Sans.</li>
+                    <li>Menú lateral en web y navegación inferior en móvil.</li>
+                </ul>
+                <a class="boton secundario" href="semana-10/index.html">Ver Semana 10</a>
+            </article>
+        </section>
+
+        <footer>VistaConsciente · Tus ojos también merecen una pausa.</footer>
+    </main>
+
+</body>
+</html>
